@@ -1,10 +1,12 @@
 # AirFrame Studio
 
-Make a picture frame in the air with your hands, snap a photo of whatever is inside it, turn it into art, then **draw on it with your finger**.
+## What it does
+
+Make a picture frame in the air with your hands, snap a photo of whatever is inside it, turn it into art, then draw on it with your finger.
 
 Inspired by the idea of gesture-controlled frames (e.g. HandFrame-AI).
 
-## How it works
+## How it works, in 3 steps
 
 1. **Make a rectangle** with both hands: the thumb and index fingertips of each hand are the 4 corners.
 2. **Hold still.** The ring counts down (2, 1), the screen flashes, and the picture inside the rectangle is captured.
@@ -12,17 +14,20 @@ Inspired by the idea of gesture-controlled frames (e.g. HandFrame-AI).
 
 ## Features
 
-- Real-time two-hand tracking (MediaPipe) in a background thread, with adaptive smoothing
-- **NEW - Hold-to-capture:** countdown ring + flash; survives small hand wobble and brief tracking dropouts (SPACE also captures)
-- Perspective-correct cut-out of what is inside the frame
-- 21 art styles with plain OpenCV (no GPU needed)
-- Optional AI styling with Stable Diffusion or FLUX (`--diffusion MODEL_ID_OR_FOLDER`)
-- **NEW - Air-drawing:** point with one finger to draw on the floating picture (mapped through the perspective)
-- **NEW - Gallery:** save artwork to `gallery/` and open `gallery/index.html` to browse it
-- Undo, 6 ink colors, 3 brush sizes, fist-to-clear
-- Optional extra (`--pinch`): face capture - show an L with one hand, pinch with the other, press `M` to switch modes
+- Real-time two-hand tracking (MediaPipe) in a background thread, with adaptive smoothing.
+- MediaPipe is a ready made tool from Google that finds hand positions in a camera image.
+- **Hold-to-capture.** Countdown ring + flash. It survives small hand wobble and brief tracking dropouts. SPACE also captures.
+- Perspective-correct cut-out of what is inside the frame.
+- Perspective-correct means the cut-out is straightened so it looks flat, even if the frame was at an angle.
+- 21 art styles with plain OpenCV (no GPU needed).
+- OpenCV is a library for image processing.
+- Optional AI styling with Stable Diffusion or FLUX (`--diffusion MODEL_ID_OR_FOLDER`).
+- **Air-drawing.** Point with one finger to draw on the floating picture (mapped through the perspective).
+- **Gallery.** Save artwork to `gallery/` and open `gallery/index.html` to browse it.
+- Undo, 6 ink colors, 3 brush sizes, fist-to-clear.
+- Optional extra (`--pinch`): face capture. Show an L with one hand, pinch with the other, press `M` to switch modes.
 
-## Run
+## How to run it
 
 ```bash
 pip install -r requirements.txt
@@ -31,14 +36,19 @@ python selftest.py      # optional: checks everything except the camera
 python app.py
 ```
 
-Options: `--camera 1`, `--hold 2.0`, `--pinch`, `--diffusion runwayml/stable-diffusion-v1-5` (or `black-forest-labs/FLUX.1-schnell`, or a local folder)
+Options:
+
+- `--camera 1`
+- `--hold 2.0`
+- `--pinch`
+- `--diffusion runwayml/stable-diffusion-v1-5` (or `black-forest-labs/FLUX.1-schnell`, or a local folder)
 
 If a new library release ever breaks something: `pip install -r requirements-lock.txt` (exact versions known to work).
 
 ## Controls
 
 | Input | Action |
-| --- | --- |
+|---|---|
 | Rectangle with both hands, hold still | Capture |
 | `SPACE` | Capture now |
 | `[` / `]` | Previous / next style |
@@ -51,10 +61,14 @@ If a new library release ever breaks something: `pip install -r requirements-loc
 | `M` | Switch capture mode (only with `--pinch`) |
 | `Q` / `Esc` / close window / Ctrl+C | Quit |
 
+## Results
+
+The original README gives no measured results or test numbers. No results are invented here.
+
 ## Files
 
 | File | Job |
-| --- | --- |
+|---|---|
 | `app.py` | Main loop and modes (live / review) |
 | `model_files.py` | Downloads the small hand + face model files once (`python model_files.py`) |
 | `face_crop.py` | Face finder + 4:3 portrait crop (pinch mode) |
@@ -71,9 +85,9 @@ If a new library release ever breaks something: `pip install -r requirements-loc
 
 ## Ideas to extend
 
-- Add your own style in `styles.py` (one function + one prompt)
-- Record a short video of the drawing process
-- Add a "sticker" gesture (open palm drops an emoji)
+- Add your own style in `styles.py` (one function + one prompt).
+- Record a short video of the drawing process.
+- Add a "sticker" gesture (open palm drops an emoji).
 
 ## License
 
