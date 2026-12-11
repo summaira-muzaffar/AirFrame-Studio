@@ -1,4 +1,12 @@
-# AirFrame Studio
+<div align="center">
+
+<h1>AirFrame Studio</h1>
+
+**Make a picture frame in the air with your hands, then turn what is inside it into art.**
+
+[What it does](#what-it-does) · [How it works](#how-it-works) · [Features](#features) · [How to run it](#how-to-run-it)
+
+</div>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv&logoColor=white)](https://opencv.org/) [![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7)](https://mediapipe.dev/)
 
