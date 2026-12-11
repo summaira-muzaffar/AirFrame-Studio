@@ -1,10 +1,23 @@
 # AirFrame Studio
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv&logoColor=white)](https://opencv.org/) [![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7)](https://mediapipe.dev/)
+
 ## What it does
 
 Make a picture frame in the air with your hands, snap a photo of whatever is inside it, turn it into art, then draw on it with your finger.
 
 Inspired by the idea of gesture-controlled frames (e.g. HandFrame-AI).
+
+## How it works
+
+![Architecture](architecture.svg)
+
+- Your webcam feeds video to app.py, the main loop.
+- hand_tracker.py finds both hands with MediaPipe, in a background thread.
+- You frame a rectangle with thumb and index fingertips, and hold still to capture.
+- perspective.py straightens the cut out so it looks flat.
+- styles.py applies one of 21 art styles, or inference.py runs Stable Diffusion or FLUX if you choose it.
+- canvas.py lets you draw in the air, and gallery.py saves the picture to gallery/.
 
 ## How it works, in 3 steps
 
